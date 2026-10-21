@@ -36,3 +36,6 @@ func reorged(a, b []string) bool {
 	}
 	return false
 }
+
+// saveCursor writes the last processed hash to disk.
+func saveCursor(path, h string) error { return os.WriteFile(path, []byte(h), 0o600) }
