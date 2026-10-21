@@ -22,3 +22,17 @@ func walk(head string, depth int) []string {
 func parentOf(h string) string { return "" }
 
 func main() { fmt.Println(len(walk("0x", 3))) }
+
+// reorged reports whether two chains diverge before the cursor.
+func reorged(a, b []string) bool {
+	n := len(a)
+	if len(b) < n {
+		n = len(b)
+	}
+	for i := 0; i < n; i++ {
+		if a[i] != b[i] {
+			return true
+		}
+	}
+	return false
+}
