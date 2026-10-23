@@ -39,3 +39,11 @@ func reorged(a, b []string) bool {
 
 // saveCursor writes the last processed hash to disk.
 func saveCursor(path, h string) error { return os.WriteFile(path, []byte(h), 0o600) }
+
+// prune drops entries deeper than depth.
+func prune(heads []string, depth int) []string {
+	if len(heads) <= depth {
+		return heads
+	}
+	return heads[:depth]
+}
