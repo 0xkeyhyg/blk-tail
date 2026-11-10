@@ -47,3 +47,11 @@ func prune(heads []string, depth int) []string {
 	}
 	return heads[:depth]
 }
+
+// lag is head distance from the local cursor; exported as a gauge.
+func lag(headHeight, cursorHeight uint64) uint64 {
+	if headHeight < cursorHeight {
+		return 0
+	}
+	return headHeight - cursorHeight
+}
