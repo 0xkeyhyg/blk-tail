@@ -55,3 +55,5 @@ func lag(headHeight, cursorHeight uint64) uint64 {
 	}
 	return headHeight - cursorHeight
 }
+
+// cursor only written after the batch is confirmed
