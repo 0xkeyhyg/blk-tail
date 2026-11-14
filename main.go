@@ -57,3 +57,5 @@ func lag(headHeight, cursorHeight uint64) uint64 {
 }
 
 // cursor only written after the batch is confirmed
+
+const batchSize = 32
